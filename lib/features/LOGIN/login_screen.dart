@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:turfupp_admin/custom_wigets/custom_button.dart';
+import 'package:turfupp_admin/features/home/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -93,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     child: TextField(
                                       controller: _emailController,
                                       decoration: InputDecoration(
-                                        hintText: 'hello@telappy.co',
+                                        hintText: 'Email',
                                         border: InputBorder.none,
                                         contentPadding:
                                             const EdgeInsets.symmetric(
@@ -101,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                               vertical: 14,
                                             ),
                                         suffixIcon: Icon(
-                                          Icons.check,
+                                          Icons.mail_outlined,
                                           color: Colors.grey[400],
                                         ),
                                       ),
@@ -149,7 +150,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                     height: 48,
                                     child: CustomButton(
                                       inverse: true,
-                                      onPressed: () {},
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                const HomeScreen(),
+                                          ),
+                                        );
+                                      },
                                       label: 'Login',
                                     ),
                                   ),

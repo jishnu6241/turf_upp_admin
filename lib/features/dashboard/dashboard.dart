@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:turfupp_admin/custom_wigets/booking_source_card.dart';
 import 'package:turfupp_admin/theme/app_theme.dart';
 
 class Dashboard extends StatelessWidget {
@@ -31,7 +32,7 @@ class Dashboard extends StatelessWidget {
                 },
                 {
                   'icon': Icons.currency_rupee,
-                  'value': '₹45,678',
+                  'value': '₹ 45,678',
                   'label': 'Total Earnings',
                 },
                 {
@@ -78,11 +79,13 @@ class Dashboard extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: secondaryColor,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.white.withOpacity(0.08)),
                     boxShadow: const [
                       BoxShadow(
                         color: shadowColor,
                         blurRadius: 8,
+                        spreadRadius: 2,
                         offset: Offset(0, 4),
                       ),
                     ],
@@ -94,7 +97,7 @@ class Dashboard extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text(
-                            'Pending Approvals',
+                            'Pending Requests',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
@@ -153,11 +156,12 @@ class Dashboard extends StatelessWidget {
                                         Text(
                                           'Owner Name ',
                                           style: const TextStyle(
-                                            fontWeight: FontWeight.w600,
+                                            fontWeight: FontWeight.w500,
                                             color: onprimaryColor,
+                                            fontSize: 18,
                                           ),
                                         ),
-                                        const SizedBox(height: 2),
+
                                         Text(
                                           'Green Valley Turf',
                                           style: TextStyle(
@@ -168,9 +172,38 @@ class Dashboard extends StatelessWidget {
                                       ],
                                     ),
                                   ),
-                                  Icon(Icons.check_circle, color: Colors.green),
-                                  const SizedBox(width: 8),
-                                  Icon(Icons.cancel, color: errorColor),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 10,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withOpacity(0.05),
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Container(
+                                          width: 8,
+                                          height: 8,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: const Color(0xFF4ADE80),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: (const Color(
+                                                  0xFF4ADE80,
+                                                )).withOpacity(0.6),
+                                                blurRadius: 8,
+                                                spreadRadius: 2,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ],
                               ),
                             );
@@ -198,7 +231,8 @@ class Dashboard extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: secondaryColor,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.white.withOpacity(0.08)),
                     boxShadow: const [
                       BoxShadow(
                         color: shadowColor,
@@ -223,9 +257,11 @@ class Dashboard extends StatelessWidget {
                         margin: const EdgeInsets.only(bottom: 12),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: tertiaryColor.withOpacity(0.9),
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: outlineColor),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.08),
+                          ),
+                          color: Colors.white.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
                           children: [
@@ -236,18 +272,28 @@ class Dashboard extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Turf Name - Order #1234',
+                                    'Turf Name - BookingID#1234',
                                     style: const TextStyle(
-                                      fontWeight: FontWeight.w600,
+                                      color: onprimaryColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
                                     ),
                                   ),
                                   const SizedBox(height: 2),
-                                  Text(
-                                    '10:00 AM - 11:00 AM',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: mutedTextColor,
-                                    ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '10:00 AM - 11:00 AM',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: onprimaryColor,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 10),
+                                      BookingSourceCard(status: 'Online'),
+                                    ],
                                   ),
                                 ],
                               ),
@@ -292,7 +338,8 @@ class DashboardBox extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: secondaryColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.white.withOpacity(0.08)),
         boxShadow: const [
           BoxShadow(color: shadowColor, blurRadius: 8, offset: Offset(0, 4)),
         ],
@@ -307,7 +354,7 @@ class DashboardBox extends StatelessWidget {
             style: TextStyle(
               fontSize: 24,
               color: onprimaryColor,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 4),
