@@ -82,9 +82,15 @@ class _CustomDrawerState extends State<CustomDrawer> {
                   ),
                   const SizedBox(height: 8),
                   DrawerIconButton(
+                    icon: Icons.account_balance_wallet_rounded,
+                    isSelected: widget.tabController.index == 4,
+                    onPressed: () => changeIndex(4),
+                  ),
+                  const SizedBox(height: 8),
+                  DrawerIconButton(
                     icon: Icons.lock_reset_rounded,
 
-                    isSelected: widget.tabController.index == 4,
+                    isSelected: widget.tabController.index == 5,
                     onPressed: () {
                       // showDialog(
                       //   context: context,

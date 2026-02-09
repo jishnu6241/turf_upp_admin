@@ -1,6 +1,7 @@
 import 'package:data_table_2/data_table_2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:turfupp_admin/theme/app_theme.dart';
 
 /// ------------------
 /// BOOKING MODEL
@@ -119,13 +120,13 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
     final currentBookings = bookingsData[activeFilter] ?? [];
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0D12),
+      backgroundColor: backgroundColor,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(70),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
           decoration: BoxDecoration(
-            color: const Color(0xFF0D0D12),
+            color: backgroundColor,
             border: Border(
               bottom: BorderSide(color: Colors.white.withOpacity(0.05)),
             ),
@@ -142,7 +143,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                   child: Text(
                     'Turf Details',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: onprimaryColor,
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                     ),
@@ -167,16 +168,11 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                         height: 8,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: isToggled
-                              ? const Color(0xFF4ADE80)
-                              : Colors.redAccent,
+                          color: isToggled ? primaryColor : errorColor,
                           boxShadow: [
                             BoxShadow(
-                              color:
-                                  (isToggled
-                                          ? const Color(0xFF4ADE80)
-                                          : Colors.redAccent)
-                                      .withOpacity(0.6),
+                              color: (isToggled ? primaryColor : errorColor)
+                                  .withOpacity(0.6),
                               blurRadius: 8,
                               spreadRadius: 2,
                             ),
@@ -187,9 +183,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                       Text(
                         isToggled ? 'Active' : 'Inactive',
                         style: TextStyle(
-                          color: isToggled
-                              ? const Color(0xFF4ADE80)
-                              : Colors.redAccent,
+                          color: isToggled ? primaryColor : errorColor,
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                         ),
@@ -199,8 +193,8 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                         scale: 0.75,
                         child: CupertinoSwitch(
                           value: isToggled,
-                          activeColor: const Color(0xFF4ADE80),
-                          trackColor: Colors.redAccent.withOpacity(0.5),
+                          activeColor: primaryColor,
+                          trackColor: errorColor.withOpacity(0.5),
                           onChanged: (value) =>
                               setState(() => isToggled = value),
                         ),
@@ -229,13 +223,9 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                 Container(
                   padding: const EdgeInsets.all(28),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF1A1A23), Color(0xFF16161D)],
-                    ),
+                    color: secondaryColor.withOpacity(0.4),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: Colors.white.withOpacity(0.06)),
+                    border: Border.all(color: secondaryColor.withOpacity(0.2)),
                   ),
                   child: Row(
                     children: [
@@ -245,14 +235,10 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                         height: 100,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
-                          gradient: const LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                          ),
+                          color: primaryColor,
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF6366F1).withOpacity(0.4),
+                              color: primaryColor.withOpacity(0.4),
                               blurRadius: 24,
                               offset: const Offset(0, 8),
                             ),
@@ -260,7 +246,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                         ),
                         child: const Icon(
                           Icons.sports_soccer,
-                          color: Colors.white,
+                          color: onprimaryColor,
                           size: 48,
                         ),
                       ),
@@ -273,7 +259,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                             Text(
                               turfDetails['name'],
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: onprimaryColor,
                                 fontSize: 26,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -283,14 +269,14 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                               children: [
                                 Icon(
                                   Icons.location_on_outlined,
-                                  color: Colors.grey[500],
+                                  color: mutedTextColor,
                                   size: 16,
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
                                   turfDetails['location'],
                                   style: TextStyle(
-                                    color: Colors.grey[400],
+                                    color: mutedTextColor,
                                     fontSize: 14,
                                   ),
                                 ),
@@ -303,14 +289,14 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                                   icon: Icons.person_outline,
                                   label: 'Owner',
                                   value: turfDetails['ownerName'],
-                                  color: const Color(0xFF6366F1),
+                                  color: primaryColor,
                                 ),
                                 const SizedBox(width: 32),
                                 InfoBadge(
                                   icon: Icons.tag,
                                   label: 'Turf ID',
                                   value: turfDetails['ownerId'],
-                                  color: const Color(0xFF10B981),
+                                  color: primaryColor,
                                 ),
                               ],
                             ),
@@ -329,26 +315,24 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                               vertical: 14,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF10B981).withOpacity(0.1),
+                              color: primaryColor.withOpacity(0.1),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: const Color(
-                                  0xFF10B981,
-                                ).withOpacity(0.25),
+                                color: primaryColor.withOpacity(0.25),
                               ),
                             ),
                             child: const Row(
                               children: [
                                 Icon(
                                   Icons.bar_chart_rounded,
-                                  color: Color(0xFF10B981),
+                                  color: primaryColor,
                                   size: 18,
                                 ),
                                 SizedBox(width: 10),
                                 Text(
                                   'Analytics',
                                   style: TextStyle(
-                                    color: Color(0xFF10B981),
+                                    color: primaryColor,
                                     fontWeight: FontWeight.w600,
                                     fontSize: 13,
                                   ),
@@ -372,10 +356,6 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                         label: 'Online Bookings',
                         value: turfDetails['totalOnlineBookings'].toString(),
                         icon: Icons.language_rounded,
-                        gradientColors: [
-                          Color(0xFF6366F1).withOpacity(0.7),
-                          Color(0xFF8B5CF6).withOpacity(0.7),
-                        ],
                         trend: '+12%',
                       ),
                     ),
@@ -385,10 +365,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                         label: 'Offline Bookings',
                         value: turfDetails['totalOfflineBookings'].toString(),
                         icon: Icons.storefront_rounded,
-                        gradientColors: [
-                          Color(0xFF10B981).withOpacity(0.7),
-                          Color(0xFF34D399).withOpacity(0.7),
-                        ],
+
                         trend: '+8%',
                       ),
                     ),
@@ -398,10 +375,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                         label: 'Total Revenue',
                         value: '₹45,600',
                         icon: Icons.account_balance_wallet_rounded,
-                        gradientColors: [
-                          Color(0xFFF59E0B).withOpacity(0.7),
-                          Color(0xFFFBBF24).withOpacity(0.7),
-                        ],
+
                         trend: '+23%',
                       ),
                     ),
@@ -411,10 +385,6 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                         label: 'This Month',
                         value: '34',
                         icon: Icons.calendar_today_rounded,
-                        gradientColors: [
-                          Color(0xFFEC4899).withOpacity(0.7),
-                          Color(0xFFF472B6).withOpacity(0.7),
-                        ],
                         trend: '+5%',
                       ),
                     ),
@@ -431,11 +401,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                       width: 4,
                       height: 28,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                        ),
+                        color: primaryColor,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -443,7 +409,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                     const Text(
                       'Booking History',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: onprimaryColor,
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
@@ -460,7 +426,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                       label: 'Upcoming',
                       count: bookingsData['upcoming']?.length ?? 0,
                       isActive: activeFilter == 'upcoming',
-                      color: const Color(0xFF6366F1),
+                      color: primaryColor,
                       icon: Icons.schedule_rounded,
                       onPressed: () =>
                           setState(() => activeFilter = 'upcoming'),
@@ -470,7 +436,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                       label: 'Completed',
                       count: bookingsData['completed']?.length ?? 0,
                       isActive: activeFilter == 'completed',
-                      color: const Color(0xFF10B981),
+                      color: primaryColor,
                       icon: Icons.check_circle_outline_rounded,
                       onPressed: () =>
                           setState(() => activeFilter = 'completed'),
@@ -480,7 +446,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                       label: 'Canceled',
                       count: bookingsData['canceled']?.length ?? 0,
                       isActive: activeFilter == 'canceled',
-                      color: const Color(0xFFEF4444),
+                      color: errorColor,
                       icon: Icons.cancel_outlined,
                       onPressed: () =>
                           setState(() => activeFilter = 'canceled'),
@@ -492,7 +458,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
 
                 Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1A1A23),
+                    color: secondaryColor.withOpacity(0.4),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: Colors.white.withOpacity(0.06)),
                   ),
@@ -518,7 +484,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                               label: Text(
                                 'BOOKING ID',
                                 style: TextStyle(
-                                  color: Colors.grey[500],
+                                  color: mutedTextColor,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 1.2,
@@ -530,7 +496,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                               label: Text(
                                 'CUSTOMER',
                                 style: TextStyle(
-                                  color: Colors.grey[500],
+                                  color: mutedTextColor,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 1.2,
@@ -542,7 +508,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                               label: Text(
                                 'DATE',
                                 style: TextStyle(
-                                  color: Colors.grey[500],
+                                  color: mutedTextColor,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 1.2,
@@ -554,7 +520,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                               label: Text(
                                 'TIME SLOT',
                                 style: TextStyle(
-                                  color: Colors.grey[500],
+                                  color: mutedTextColor,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 1.2,
@@ -566,7 +532,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                               label: Text(
                                 'SOURCE',
                                 style: TextStyle(
-                                  color: Colors.grey[500],
+                                  color: mutedTextColor,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 1.2,
@@ -578,7 +544,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                               label: Text(
                                 'AMOUNT',
                                 style: TextStyle(
-                                  color: Colors.grey[500],
+                                  color: mutedTextColor,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 1.2,
@@ -590,7 +556,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                               label: Text(
                                 'ACTIONS',
                                 style: TextStyle(
-                                  color: Colors.grey[500],
+                                  color: mutedTextColor,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 1.2,
@@ -603,16 +569,16 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                             final index = entry.key;
                             final booking = entry.value;
                             final statusColor = switch (activeFilter) {
-                              'completed' => const Color(0xFF10B981),
-                              'canceled' => const Color(0xFFEF4444),
-                              _ => const Color(0xFF6366F1),
+                              'completed' => primaryColor,
+                              'canceled' => errorColor,
+                              _ => primaryColor,
                             };
 
                             final isOnline =
                                 booking.source.toLowerCase() == 'online';
                             final sourceColor = isOnline
-                                ? const Color(0xFF6366F1)
-                                : const Color(0xFF10B981);
+                                ? primaryColor
+                                : accentColor;
 
                             return DataRow2(
                               color: WidgetStateProperty.resolveWith<Color?>((
@@ -654,7 +620,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                                   Text(
                                     booking.customerName,
                                     style: const TextStyle(
-                                      color: Colors.white,
+                                      color: onprimaryColor,
                                       fontWeight: FontWeight.w500,
                                       fontSize: 14,
                                     ),
@@ -666,14 +632,14 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                                     children: [
                                       Icon(
                                         Icons.calendar_today_outlined,
-                                        color: Colors.grey[500],
+                                        color: mutedTextColor,
                                         size: 15,
                                       ),
                                       const SizedBox(width: 10),
                                       Text(
                                         booking.date,
                                         style: TextStyle(
-                                          color: Colors.grey[300],
+                                          color: mutedTextColor,
                                           fontSize: 14,
                                         ),
                                       ),
@@ -696,14 +662,14 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                                       children: [
                                         Icon(
                                           Icons.access_time_rounded,
-                                          color: Colors.grey[400],
+                                          color: mutedTextColor,
                                           size: 15,
                                         ),
                                         const SizedBox(width: 8),
                                         Text(
                                           booking.timeSlot,
                                           style: TextStyle(
-                                            color: Colors.grey[300],
+                                            color: mutedTextColor,
                                             fontSize: 13,
                                           ),
                                         ),
@@ -750,7 +716,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                                   Text(
                                     '₹ ${booking.price.toStringAsFixed(0)}',
                                     style: const TextStyle(
-                                      color: Colors.white,
+                                      color: onprimaryColor,
                                       fontWeight: FontWeight.w600,
                                       fontSize: 16,
                                     ),
@@ -778,7 +744,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                                             ),
                                             child: const Icon(
                                               Icons.visibility_outlined,
-                                              color: Color(0xFF6366F1),
+                                              color: primaryColor,
                                               size: 18,
                                             ),
                                           ),
@@ -801,9 +767,9 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                                               borderRadius:
                                                   BorderRadius.circular(8),
                                             ),
-                                            child: const Icon(
+                                            child: Icon(
                                               Icons.more_horiz,
-                                              color: Colors.grey,
+                                              color: mutedTextColor,
                                               size: 18,
                                             ),
                                           ),
@@ -858,7 +824,7 @@ class GlassIconButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white.withOpacity(0.08)),
           ),
-          child: Icon(icon, color: Colors.white70, size: 20),
+          child: Icon(icon, color: onprimaryColor, size: 20),
         ),
       ),
     );
@@ -899,7 +865,7 @@ class InfoBadge extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: Colors.grey[500],
+                color: mutedTextColor,
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
               ),
@@ -908,7 +874,7 @@ class InfoBadge extends StatelessWidget {
             Text(
               value,
               style: const TextStyle(
-                color: Colors.white,
+                color: onprimaryColor,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -925,7 +891,6 @@ class StatCard extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
-  final List<Color> gradientColors;
   final String trend;
 
   const StatCard({
@@ -933,7 +898,6 @@ class StatCard extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
-    required this.gradientColors,
     required this.trend,
   });
 
@@ -942,15 +906,12 @@ class StatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: gradientColors,
-        ),
+        color: secondaryColor.withOpacity(0.4),
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: secondaryColor),
         boxShadow: [
           BoxShadow(
-            color: gradientColors.first.withOpacity(0.4),
+            color: secondaryColor.withOpacity(0.2),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -965,10 +926,10 @@ class StatCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: secondaryColor.withOpacity(0.9),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(icon, color: Colors.white, size: 22),
+                child: Icon(icon, color: primaryColor, size: 22),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(
@@ -976,22 +937,18 @@ class StatCard extends StatelessWidget {
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: secondaryColor.withOpacity(0.9),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      Icons.trending_up,
-                      color: Colors.white,
-                      size: 14,
-                    ),
+                    Icon(Icons.trending_up, color: tertiaryColor, size: 14),
                     const SizedBox(width: 4),
                     Text(
                       trend,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: tertiaryColor,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1004,8 +961,8 @@ class StatCard extends StatelessWidget {
           const SizedBox(height: 20),
           Text(
             value,
-            style: const TextStyle(
-              color: Colors.white,
+            style: TextStyle(
+              color: onprimaryColor,
               fontSize: 32,
               fontWeight: FontWeight.bold,
               letterSpacing: -1,
@@ -1014,8 +971,8 @@ class StatCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             label,
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.85),
+            style: const TextStyle(
+              color: primaryColor,
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -1053,7 +1010,7 @@ class FilterChipButton extends StatelessWidget {
         onTap: onPressed,
         borderRadius: BorderRadius.circular(12),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 100),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           decoration: BoxDecoration(
             color: isActive ? color : Colors.white.withOpacity(0.05),
@@ -1074,12 +1031,12 @@ class FilterChipButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 18, color: isActive ? Colors.white : color),
+              Icon(icon, size: 18, color: isActive ? onprimaryColor : color),
               const SizedBox(width: 10),
               Text(
                 label,
                 style: TextStyle(
-                  color: isActive ? Colors.white : Colors.grey[300],
+                  color: isActive ? onprimaryColor : mutedTextColor,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1098,7 +1055,7 @@ class FilterChipButton extends StatelessWidget {
                 child: Text(
                   count.toString(),
                   style: TextStyle(
-                    color: isActive ? Colors.white : color,
+                    color: isActive ? onprimaryColor : color,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
