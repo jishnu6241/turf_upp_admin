@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:turfupp_admin/custom_wigets/custom_button.dart';
+import 'package:turfupp_admin/features/owner_turf_screen/add_turf.dart';
 import 'package:turfupp_admin/features/turf_details/turf_details.dart';
 import 'package:turfupp_admin/theme/app_theme.dart';
 
@@ -65,17 +67,47 @@ class OwnerTurfScreen extends StatelessWidget {
               ],
             ),
           )
-        : GridView.builder(
-            padding: const EdgeInsets.all(24),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              childAspectRatio: 1.2,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
-            ),
-            itemCount: _filteredTurfs.length,
-            itemBuilder: (context, index) =>
-                TurfCard(turf: _filteredTurfs[index]),
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  CustomButton(
+                    onPressed: () async {
+                      final result = await showDialog<Map<String, dynamic>>(
+                        context: context,
+                        builder: (context) => const AddTurfDialog(),
+                      );
+
+                      if (result != null) {
+                        debugPrint('New Turf: $result');
+                      }
+                    },
+
+                    label: 'Add Turf',
+                    icon: Icons.add,
+                    inverse: true,
+                    text: 'hghg',
+                    color: primaryColor,
+                  ),
+                ],
+              ),
+              Expanded(
+                child: GridView.builder(
+                  padding: const EdgeInsets.all(24),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4,
+                    childAspectRatio: 1.2,
+                    crossAxisSpacing: 20,
+                    mainAxisSpacing: 20,
+                  ),
+                  itemCount: _filteredTurfs.length,
+                  itemBuilder: (context, index) =>
+                      TurfCard(turf: _filteredTurfs[index]),
+                ),
+              ),
+            ],
           );
   }
 }
@@ -112,18 +144,19 @@ class _TurfCardState extends State<TurfCard>
         transform: _isHovered
             ? Matrix4.translationValues(0, -8, 0)
             : Matrix4.identity(),
+
+        //padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: secondaryColor,
+          color: secondaryColor.withOpacity(0.4),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: _isHovered ? primaryColor : Colors.white.withOpacity(0.08),
             width: 1.5,
           ),
+
           boxShadow: [
             BoxShadow(
-              color: _isHovered
-                  ? primaryColor.withOpacity(0.2)
-                  : Colors.black26,
+              color: Colors.black26,
               blurRadius: 20,
               offset: const Offset(0, 10),
             ),
@@ -219,7 +252,7 @@ class _TurfCardState extends State<TurfCard>
                   child: Text(
                     'Tap to manage',
                     style: TextStyle(
-                      color: _isHovered ? primaryColor : Colors.grey[600],
+                      color: _isHovered ? Colors.white : Colors.grey[600],
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),

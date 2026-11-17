@@ -11,14 +11,19 @@ class BookingScreen extends StatelessWidget {
       padding: const EdgeInsets.all(16.0),
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-          color: Colors.grey[900],
+          color: Colors.white.withOpacity(0.05),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: Colors.white.withOpacity(0.08)),
         ),
+        // decoration: BoxDecoration(
+        //   borderRadius: BorderRadius.circular(15),
+        //   color: Colors.grey[900],
+        // ),
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: DataTable2(
             columnSpacing: 12,
-            horizontalMargin: 12,
+            horizontalMargin: 22,
             minWidth: 900,
             columns: const [
               DataColumn2(
@@ -52,6 +57,10 @@ class BookingScreen extends StatelessWidget {
                   'Payment Status',
                   style: TextStyle(color: Colors.white),
                 ),
+                size: ColumnSize.S,
+              ),
+              DataColumn2(
+                label: Text('Actions', style: TextStyle(color: Colors.white)),
                 size: ColumnSize.S,
                 numeric: true,
               ),
@@ -92,6 +101,31 @@ class BookingScreen extends StatelessWidget {
                         'Paid',
                         style: TextStyle(fontSize: 12, color: Colors.white),
                       ),
+                    ),
+                  ),
+                  DataCell(
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        IconButton(
+                          onPressed: () {},
+                          icon: Icon(
+                            Icons.remove_red_eye_outlined,
+                            color: Colors.blue,
+                            size: 20,
+                          ),
+                        ),
+
+                        SizedBox(width: 8),
+                        IconButton(
+                          onPressed: () {},
+                          icon: Icon(
+                            Icons.more_horiz_outlined,
+                            color: Colors.green,
+                            size: 20,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

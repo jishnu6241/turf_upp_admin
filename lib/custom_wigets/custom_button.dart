@@ -19,6 +19,8 @@ class CustomButton extends StatefulWidget {
     this.isLoading = false,
     required this.onPressed,
     this.backGroundColor = primaryColor,
+    required String text,
+    required IconData icon,
   });
 
   @override

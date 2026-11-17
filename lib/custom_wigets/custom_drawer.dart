@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:turfupp_admin/features/sign_out_confiming_screen/sign_out_confirming_screen.dart';
 import 'package:turfupp_admin/theme/app_theme.dart';
 
 class CustomDrawer extends StatefulWidget {
   final TabController tabController;
+
   const CustomDrawer({super.key, required this.tabController});
 
   @override
@@ -12,6 +15,23 @@ class CustomDrawer extends StatefulWidget {
 class _CustomDrawerState extends State<CustomDrawer> {
   void changeIndex(int index) {
     widget.tabController.animateTo(index);
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    widget.tabController.addListener(_updateSelection);
+  }
+
+  void _updateSelection() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    widget.tabController.removeListener(_updateSelection);
+    super.dispose();
   }
 
   @override
@@ -32,7 +52,8 @@ class _CustomDrawerState extends State<CustomDrawer> {
         child: Column(
           children: [
             const SizedBox(height: 20),
-            // Logo/Brand
+
+            // Logo
             Container(
               width: 48,
               height: 48,
@@ -46,6 +67,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                 size: 28,
               ),
             ),
+
             const SizedBox(height: 40),
 
             // Navigation Items
@@ -55,55 +77,61 @@ class _CustomDrawerState extends State<CustomDrawer> {
                 children: [
                   DrawerIconButton(
                     icon: Icons.home_rounded,
-
                     isSelected: widget.tabController.index == 0,
                     onPressed: () => changeIndex(0),
                   ),
                   const SizedBox(height: 8),
+
                   DrawerIconButton(
                     icon: Icons.access_time_rounded,
-
                     isSelected: widget.tabController.index == 1,
                     onPressed: () => changeIndex(1),
                   ),
                   const SizedBox(height: 8),
+
                   DrawerIconButton(
                     icon: Icons.show_chart_rounded,
-
                     isSelected: widget.tabController.index == 2,
                     onPressed: () => changeIndex(2),
                   ),
                   const SizedBox(height: 8),
+
                   DrawerIconButton(
                     icon: Icons.attach_money_rounded,
-
                     isSelected: widget.tabController.index == 3,
                     onPressed: () => changeIndex(3),
                   ),
                   const SizedBox(height: 8),
+
                   DrawerIconButton(
                     icon: Icons.account_balance_wallet_rounded,
                     isSelected: widget.tabController.index == 4,
                     onPressed: () => changeIndex(4),
                   ),
                   const SizedBox(height: 8),
-                  DrawerIconButton(
-                    icon: Icons.lock_reset_rounded,
+                  const SizedBox(height: 8),
 
+                  DrawerIconButton(
+                    icon: Icons.account_balance_wallet_rounded,
                     isSelected: widget.tabController.index == 5,
-                    onPressed: () {
-                      // showDialog(
-                      //   context: context,
-                      //   builder: (context) => const ChangePasswordDialog(),
-                      // );
-                    },
+                    onPressed: () => changeIndex(5),
                   ),
                 ],
               ),
             ),
 
             const SizedBox(height: 16),
-            DrawerIconButton(icon: Icons.logout_rounded, onPressed: () {}),
+
+            DrawerIconButton(
+              icon: Icons.logout_rounded,
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => const SignOutConfirmingScreen(),
+                );
+              },
+            ),
+
             const SizedBox(height: 20),
           ],
         ),
@@ -114,14 +142,12 @@ class _CustomDrawerState extends State<CustomDrawer> {
 
 class DrawerIconButton extends StatefulWidget {
   final IconData icon;
-
   final VoidCallback onPressed;
   final bool isSelected;
 
   const DrawerIconButton({
     super.key,
     required this.icon,
-
     required this.onPressed,
     this.isSelected = false,
   });

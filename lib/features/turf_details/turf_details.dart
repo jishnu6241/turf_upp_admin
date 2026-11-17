@@ -324,13 +324,13 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                             child: const Row(
                               children: [
                                 Icon(
-                                  Icons.bar_chart_rounded,
+                                  Icons.attach_money_outlined,
                                   color: primaryColor,
                                   size: 18,
                                 ),
                                 SizedBox(width: 10),
                                 Text(
-                                  'Analytics',
+                                  'Fee History',
                                   style: TextStyle(
                                     color: primaryColor,
                                     fontWeight: FontWeight.w600,
@@ -353,6 +353,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                   children: [
                     Expanded(
                       child: StatCard(
+                        trendUp: true,
                         label: 'Online Bookings',
                         value: turfDetails['totalOnlineBookings'].toString(),
                         icon: Icons.language_rounded,
@@ -362,6 +363,7 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                     const SizedBox(width: 20),
                     Expanded(
                       child: StatCard(
+                        trendUp: true,
                         label: 'Offline Bookings',
                         value: turfDetails['totalOfflineBookings'].toString(),
                         icon: Icons.storefront_rounded,
@@ -377,11 +379,13 @@ class _TurfDetailsScreenState extends State<TurfDetailsScreen> {
                         icon: Icons.account_balance_wallet_rounded,
 
                         trend: '+23%',
+                        trendUp: true,
                       ),
                     ),
                     const SizedBox(width: 20),
                     Expanded(
                       child: StatCard(
+                        trendUp: true,
                         label: 'This Month',
                         value: '34',
                         icon: Icons.calendar_today_rounded,
@@ -899,6 +903,7 @@ class StatCard extends StatelessWidget {
     required this.value,
     required this.icon,
     required this.trend,
+    required bool trendUp,
   });
 
   @override

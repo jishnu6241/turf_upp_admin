@@ -96,6 +96,8 @@ class CustomAlertDialog extends StatelessWidget {
                               : onSecondaryPressed ??
                                     () => Navigator.pop(context),
                           color: Colors.grey,
+                          text: '',
+                          icon: Icons.close,
                         ),
                       ),
                     if (primaryButton != null && secondaryButton != null)
@@ -109,6 +111,8 @@ class CustomAlertDialog extends StatelessWidget {
                               ? null
                               : onPrimaryPressed ??
                                     () => Navigator.pop(context),
+                          text: '',
+                          icon: Icons.check,
                         ),
                       ),
                   ],
